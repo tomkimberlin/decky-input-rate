@@ -1,13 +1,14 @@
 {
   "name": "decky-input-rate",
-  "version": "0.1.1",
-  "description": "Read and set Steam Input's active polling interval from Quick Access.",
+  "version": "0.2.0",
+  "license": "MIT",
+  "description": "Set Steam Input’s polling rate and test virtual gamepad output from Quick Access.",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "tsc --noEmit && rollup -c",
     "test": "python3 -B -m unittest discover -s tests -v",
-    "package": "python3 -B package_plugin.py"
+    "package": "pnpm test && pnpm build && python3 -B package_plugin.py"
   },
   "devDependencies": {
     "@decky/api": "1.2.0",

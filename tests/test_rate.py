@@ -82,3 +82,46 @@ class RateTests(unittest.IsolatedAsyncioTestCase):
         results = await asyncio.gather(self.plugin.set_rate(1000), self.plugin.set_rate(125))
         self.assertEqual([r["us"] for r in results], [1000, 125])
         self.assertEqual(self.plugin._saved(), 125)
+
+    async def test_rotation_retries_without_returning_stale_reply(self):
+        async def rotate(args):
+            self.sent.append(args)
+            p = self.steam.console
+            if len(self.sent) == 1:
+                p.rename(p.with_suffix(".old"))
+                p.write_bytes(b'[old] "controller_rate" = "250"\n')
+            else:
+                with p.open("ab") as f:
+                    f.write(b'[new] "controller_rate" = "125"\n')
+        self.steam._send = rotate
+        self.assertEqual((await self.plugin.read_rate())["us"], 125)
+        self.assertEqual(self.sent, [["+controller_rate"], ["+controller_rate"]])
+
+    async def test_partial_response_and_unrelated_messages(self):
+        p = self.steam.console
+        async def split(args):
+            with p.open("ab") as f:
+                f.write(b'[new] "controller_rate" = "5')
+        async def finish(_delay):
+            with p.open("ab") as f:
+                f.write(b'00"\r\n[log] invalid "controller_rate" = "250"\n')
+        self.steam._send = split
+        with patch("main.asyncio.sleep", new=finish):
+            self.assertEqual((await self.plugin.read_rate())["us"], 500)
+
+    async def test_failed_persistence_preserves_old_file(self):
+        await self.plugin.set_rate(125)
+        with patch.object(Path, "replace", side_effect=OSError):
+            result = await self.plugin.set_rate(2000)
+        self.assertEqual(result["saved"], 125)
+        self.assertEqual(result["us"], 2000)
+        self.assertIn("save", result["error"])
+        self.assertEqual(list(self.plugin.preference.parent.iterdir()), [self.plugin.preference])
+
+    async def test_failed_read_keeps_preference_and_sends_no_write(self):
+        await self.plugin.set_rate(125)
+        self.steam._send = AsyncMock(side_effect=OSError)
+        result = await self.plugin.read_rate()
+        self.assertEqual(result["saved"], 125)
+        self.assertIsNone(result["us"])
+        self.steam._send.assert_awaited_once_with(["+controller_rate"])
