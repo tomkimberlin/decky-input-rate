@@ -1,0 +1,10 @@
+{
+  "name": "Input Rate",
+  "author": "Tom Kimberlin",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": ["controller", "input", "polling"],
+    "description": "Choose the Steam Input polling interval from Quick Access."
+  }
+}
