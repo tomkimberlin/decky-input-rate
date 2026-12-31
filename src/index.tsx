@@ -1,5 +1,5 @@
 import { addEventListener, callable, definePlugin, removeEventListener, toaster, useQuickAccessVisible } from "@decky/api";
-import { ButtonItem, DropdownItem, Navigation, Router, PanelSection, PanelSectionRow, staticClasses } from "@decky/ui";
+import { ButtonItem, DropdownItem, Navigation, Router, PanelSection, PanelSectionRow } from "@decky/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createCounter, Wave } from "./counter";
 
@@ -248,7 +248,6 @@ export default definePlugin(() => {
   const ready = bounded(restore(), 9500).catch(() => null);
   return {
     name: "Input Rate",
-    titleView: <div className={staticClasses.Title}>Input Rate</div>,
     icon: <Wave />,
     onDismount: () => {
       removeEventListener("stick_progress", reportProgress);
