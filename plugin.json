@@ -5,6 +5,7 @@
   "api_version": 1,
   "publish": {
     "tags": ["controller", "input", "polling"],
-    "description": "Choose a Steam Input polling rate and measure virtual gamepad output."
+    "description": "Choose a Steam Input polling rate and measure virtual gamepad output.",
+    "image": "https://raw.githubusercontent.com/tomkimberlin/decky-input-rate/v0.2.0/docs/input-rate.png"
   }
 }
