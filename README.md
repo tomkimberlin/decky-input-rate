@@ -1,6 +1,8 @@
 # Input Rate for Decky
 
-Choose **500, 1,000, 2,000, 4,000 or 8,000 Hz** for Steam Input on SteamOS. Run a three-second test to see how often Steam’s virtual gamepad reports stick changes.
+Even with an **8,000 Hz controller**, Steam Input’s virtual gamepad defaulted to **500 Hz** on our SteamOS setup. That’s one update every 2 ms. A fast controller can report several stick positions in that time.
+
+Input Rate puts Steam’s `controller_rate` console setting in **Quick Access**. Keep your Steam Input layouts and gyro bindings, choose **500, 1,000, 2,000, 4,000 or 8,000 Hz**, then see whether more stick changes get through.
 
 **[Download the plugin ZIP](https://github.com/tomkimberlin/decky-input-rate/releases/latest/download/decky-input-rate.zip)** · [Releases and checksums](https://github.com/tomkimberlin/decky-input-rate/releases/latest)
 
@@ -14,6 +16,8 @@ Choose **500, 1,000, 2,000, 4,000 or 8,000 Hz** for Steam Input on SteamOS. Run 
 **Saved** means Steam confirmed the interval and the plugin will reapply it on load. The setting applies to all Steam Input controllers. Choose **500 Hz** to restore the default.
 
 ## Test in a game
+
+In a test with the same simulated 8,000 Hz controller, Steam’s virtual gamepad reported **500 stick changes** in its best second at 500 Hz and **7,603** at 8,000 Hz.
 
 Use one controller with a Steam Input gamepad layout. In a safe spot, select **Test gamepad output**. Quick Access closes so the game receives input. Circle one stick continuously for three seconds.
 
